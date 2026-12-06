@@ -18,10 +18,10 @@ BACKUP_PATH="$BACKUP_DIR/$BACKUP_FILE"
 mkdir -p "$BACKUP_DIR"
 
 tmpfile=$(mktemp)
-tar cf - -C "$WINEHOME"  \
-  --exclude CrashDumps/  \
-  --exclude Screenshots/ \
-  "$SAVE_DIR"            \
+tar cf - -C "$WINEHOME" \
+  --exclude CrashDumps  \
+  --exclude Screenshots \
+  "$SAVE_DIR"           \
   | zstd --ultra -22 --long > "$tmpfile"
 cp "$tmpfile" "$BACKUP_PATH"
 rm "$tmpfile"

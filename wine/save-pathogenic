@@ -19,11 +19,11 @@ mkdir -p "$BACKUP_DIR"
 
 tmpfile=$(mktemp)
 tar cf - -C "$WINEHOME"   \
-  --exclude logs/         \
-  --exclude sentry/       \
+  --exclude logs          \
+  --exclude sentry        \
   --exclude sentry.dat    \
-  --exclude vulkan/       \
-  --exclude shader_cache/ \
+  --exclude vulkan        \
+  --exclude shader_cache  \
   --exclude *.bak*        \
   "$SAVE_DIR"             \
   | zstd --ultra -22 --long > "$tmpfile"

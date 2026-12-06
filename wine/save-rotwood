@@ -19,7 +19,7 @@ mkdir -p "$BACKUP_DIR"
 
 tmpfile=$(mktemp)
 tar cf - -C "$WINEHOME"                  \
-  --exclude backup/                      \
+  --exclude backup                       \
   --exclude client_log.txt               \
   "$SAVE_DIR"                            \
   | zstd --ultra -22 --long > "$tmpfile"

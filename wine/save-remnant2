@@ -16,11 +16,11 @@ if [ ! -e "$WINEHOME/$SAVE_DIR" ]; then
   exit 1
 fi
 mkdir -p "$BACKUP_DIR"
-tar cf - -C "$WINEHOME"        \
-  --exclude CrashReportClient/ \
-  --exclude *.bak*             \
-  "$SAVE_DIR"                  \
-  "$CONFIG_DIR"                \
+tar cf - -C "$WINEHOME"       \
+  --exclude CrashReportClient \
+  --exclude *.bak*            \
+  "$SAVE_DIR"                 \
+  "$CONFIG_DIR"               \
   | zstd --ultra -22 > "$BACKUP_PATH"
 
 echo "$title saves backed into \"$BACKUP_PATH\""

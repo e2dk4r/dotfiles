@@ -19,7 +19,7 @@ mkdir -p "$BACKUP_DIR"
 
 tmpfile=$(mktemp)
 tar cf - -C "$WINEHOME" \
-  --exclude Unity/ \
+  --exclude Unity  \
   --exclude \*.log \
   "$SAVE_DIR"           \
   | zstd --ultra -22 --long > "$tmpfile"

@@ -15,11 +15,11 @@ fi
 mkdir -p "$SAVE_DIR"
 
 tar cf - -C "$WINEHOME" \
-  --exclude *.log \
-  --exclude *.bak* \
-  --exclude 'Data Dumps/' \
-  --exclude Screenshots/ \
-  --exclude Temp/ \
+  --exclude *.log        \
+  --exclude *.bak*       \
+  --exclude 'Data Dumps' \
+  --exclude Screenshots  \
+  --exclude Temp         \
   'Saved Games/Hades II' \
   | zstd -19 > "$SAVE_PATH"
 
