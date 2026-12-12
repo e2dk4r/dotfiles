@@ -1,0 +1,13 @@
+#!/bin/sh
+set -o errexit
+
+. ./wine_config.sh
+
+title='Chained Beasts'
+  --exclude Unity \
+BACKUP_FILE='chained_beasts.tar.zst'
+BACKUP_DIR="$HOME/.local/state/gaming"
+BACKUP_PATH="$BACKUP_DIR/$BACKUP_FILE"
+
+tar xf "$BACKUP_PATH" -C "$WINEHOME" 
+echo "$title restored from \"$BACKUP_PATH\""
